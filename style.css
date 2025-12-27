@@ -1,0 +1,340 @@
+/* ============================================
+   THEME VARIABLES
+   ============================================ */
+
+/* Light theme (default) */
+:root {
+    --bg-main: #f5f7fa;
+    --bg-card: #ffffff;
+    --bg-muted: #f7fafc;
+
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --text-heading: #1a202c;
+
+    --border-color: #e2e8f0;
+
+    --primary: #667eea;
+    --primary-dark: #5568d3;
+
+    --success: #48bb78;
+    --danger: #f56565;
+
+    --shadow-soft: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --bg-main: #0f172a;
+    --bg-card: #1e293b;
+    --bg-muted: #111827;
+
+    --text-main: #e5e7eb;
+    --text-muted: #9ca3af;
+    --text-heading: #f9fafb;
+
+    --border-color: #334155;
+
+    --primary: #818cf8;
+    --primary-dark: #6366f1;
+
+    --success: #22c55e;
+    --danger: #ef4444;
+
+    --shadow-soft: 0 10px 30px rgba(0,0,0,0.45);
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 20px;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ============================================
+   HEADINGS
+   ============================================ */
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 40px;
+    color: var(--text-heading);
+}
+
+h1::before {
+    content: "🌍 ";
+}
+
+h2 {
+    font-size: 18px;
+    margin-bottom: 16px;
+    color: var(--text-heading);
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* ============================================
+   CARDS
+   ============================================ */
+.card {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card,
+#auth-section,
+#location-section,
+#map-section,
+#app-section > p:first-child {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow-soft);
+    margin-bottom: 24px;
+    transition: background 0.3s ease;
+}
+#google-login-btn {
+    background: white;
+    color: #1a202c;
+    border: 2px solid var(--border-color);
+}
+
+#google-login-btn:hover {
+    background: var(--bg-muted);
+}
+
+/* ============================================
+   AUTH
+   ============================================ */
+#auth-section {
+    max-width: 480px;
+    margin: 60px auto;
+}
+
+#login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ============================================
+   INPUTS
+   ============================================ */
+input {
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border-color);
+    background: var(--bg-muted);
+    color: var(--text-main);
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: var(--text-muted);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.25);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+button {
+    padding: 14px 22px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+/* Primary */
+#login-btn,
+#create-group-btn,
+#start-location-btn {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+}
+
+/* Secondary */
+#signup-btn,
+#join-group-btn {
+    background: var(--success);
+    color: white;
+}
+
+/* Danger */
+#logout-btn,
+#stop-location-btn,
+#leave-group-btn {
+    background: var(--danger);
+    color: white;
+}
+
+/* Small logout */
+#logout-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+/* ============================================
+   MESSAGES
+   ============================================ */
+#auth-message,
+#group-message {
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* ============================================
+   GROUP CONTROLS
+   ============================================ */
+.group-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+
+/* ============================================
+   CURRENT GROUP
+   ============================================ */
+#current-group-display {
+    background: linear-gradient(135deg, #e6fffa, #b2f5ea);
+    border-radius: 12px;
+    padding: 18px;
+    border: 2px solid #81e6d9;
+    display: none;
+}
+
+#current-group-display p {
+    font-weight: 600;
+    color: #234e52;
+}
+
+/* ============================================
+   LOCATION
+   ============================================ */
+.location-controls {
+    display: flex;
+    gap: 12px;
+}
+
+#location-status {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg-muted);
+    border: 1px solid var(--border-color);
+    color: var(--text-muted);
+    text-align: center;
+}
+
+/* ============================================
+   MAP
+   ============================================ */
+#map {
+    height: 500px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+/* ============================================
+   TOGGLE BUTTON
+   ============================================ */
+#theme-toggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: transparent;
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+    .group-controls {
+        grid-template-columns: 1fr;
+    }
+
+    #map {
+        height: 350px;
+    }
+}
+.loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+.loading::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 3px solid var(--bg-card);
+    border-top-color: transparent;
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+[data-theme="dark"] .leaflet-popup-content-wrapper {
+    background: var(--bg-card);
+    color: var(--text-main);
+}
+
+[data-theme="dark"] .leaflet-popup-tip {
+    background: var(--bg-card);
+}
+#app-section {
+    animation: fadeIn 0.35s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

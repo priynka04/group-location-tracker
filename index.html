@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Group Location Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+<div class="container">
+    <h1> Group Location Tracker</h1>
+
+    <!-- AUTH SECTION -->
+    <div id="auth-section">
+        <h2>Welcome! Please Login</h2>
+        <div id="login-form">
+            <input type="email" id="email" placeholder="Email" required>
+            <input type="password" id="password" placeholder="Password" required>
+            <button id="login-btn">Login</button>
+            <button id="signup-btn">Sign Up</button>
+            <button id="google-login-btn">
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+         style="width:18px; height:18px;">
+    Continue with Google
+</button>
+<button id="forgot-password-btn" type="button" class="secondary-btn">
+    Forgot Password?
+</button>
+        </div>
+        <p id="auth-message"></p>
+    </div>
+
+    <!-- APP SECTION -->
+    <div id="app-section" style="display: none;">
+
+        <!-- HEADER -->
+        <div class="app-header">
+            <p>Welcome, <span id="user-email"></span></p>
+            <div>
+                <button id="theme-toggle" onclick="toggleTheme()">🌓</button>
+                <button id="logout-btn">Logout</button>
+            </div>
+        </div>
+
+        <!-- CURRENT GROUP -->
+        <div id="current-group-display" style="display: none;">
+            <p><strong>Active Group:</strong> <span id="current-group-code">ABC123</span></p>
+             <p><strong>Members:</strong> <span id="member-count">0</span></p>
+        </div>
+
+        <!-- GROUP CONTROLS -->
+        <div class="group-controls">
+
+            <div class="card">
+                <h2>📝 Create Group</h2>
+                <input type="text" id="group-name" placeholder="Group Name" required>
+                <button id="create-group-btn">Create Group</button>
+            </div>
+
+            <div class="card">
+                <h2>🔗 Join Group</h2>
+                <input type="text" id="join-code" placeholder="Invite Code" required>
+                <button id="join-group-btn">Join Group</button>
+            </div>
+
+        </div>
+
+        <p id="group-message"></p>
+
+        <!-- LOCATION CONTROLS -->
+        <div id="location-section">
+            <h2>📡 Live Location Sharing</h2>
+
+            <div class="location-controls">
+                <button id="start-location-btn">Start Sharing</button>
+                <button id="stop-location-btn" style="display: none;">Stop Sharing</button>
+            </div>
+
+            <div id="location-status"></div>
+        </div>
+
+        <!-- LEAVE GROUP -->
+        <button id="leave-group-btn" class="danger-btn">
+            Leave Current Group
+        </button>
+
+        <!-- MAP -->
+        <div id="map-section">
+            <h2>📍 Group Map</h2>
+            <div id="map"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+
+<!-- LEAFLET -->
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- YOUR SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
